@@ -14,6 +14,16 @@ export function formatMonthYear(iso: string): string {
   return monthYear.format(new Date(`${iso.slice(0, 7)}-15T12:00:00Z`));
 }
 
+/** Só a primeira letra em maiúscula ("dezembro de 2026" → "Dezembro de 2026"; CSS `capitalize` faria "De"). */
+export function capitalizeFirst(s: string): string {
+  return s.charAt(0).toLocaleUpperCase("pt-BR") + s.slice(1);
+}
+
+/** "2026-12" ou "2026-12-15" → "Dezembro de 2026" */
+export function formatMonthYearTitle(iso: string): string {
+  return capitalizeFirst(formatMonthYear(iso));
+}
+
 /** Tempo relativo em pt-BR ("há 5 minutos", "ontem"). `now` em ms (padrão: agora; chame após ler dados da requisição). */
 export function timeAgo(iso: string, now: number = Date.now()): string {
   const diffSec = Math.round((new Date(iso).getTime() - now) / 1000);

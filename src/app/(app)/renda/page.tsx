@@ -7,7 +7,7 @@ import { deleteIncomeSource } from "../actions";
 import { ConfirmDeleteButton } from "@/components/confirm-delete-button";
 import { CalendarIcon, CheckCircleIcon, InfoIcon, PlusIcon } from "@/components/icons";
 import { LEVEL_META } from "@/components/level";
-import { centsToInput, formatDateBR, formatMonthYear } from "../_lib/format";
+import { centsToInput, formatDateBR, formatMonthYear, formatMonthYearTitle } from "../_lib/format";
 import { todayISO } from "../_lib/month";
 import { EditIncome, IncomeForm, KIND_LABEL } from "./income-form";
 
@@ -82,7 +82,7 @@ async function IncomeContent() {
             Fontes de renda
           </h2>
           <p className={`text-sm ${muted}`}>
-            Total em <span className="capitalize">{formatMonthYear(month)}</span>{" "}
+            Total em {formatMonthYearTitle(month)}{" "}
             <strong className="text-lg text-foreground tabular-nums">{formatBRL(total)}</strong>
           </p>
         </div>

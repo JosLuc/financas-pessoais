@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { AllowancePeriod, CardBudget, CashflowPlan, ClosingReview, ClosingStatus } from "@/lib/cashflow";
 import type { Level } from "@/lib/insights";
 import { formatBRL } from "@/lib/money";
+import { compactAllowances } from "@/lib/allowance-view";
 import { LEVEL_META } from "./level";
 import { CalendarIcon, CardIcon, ListIcon } from "./icons";
 import { SyncNowButton } from "./sync-now-button";
@@ -57,26 +58,67 @@ export function cycleHref(externalId: string, from: string, to: string): string 
   return `/lancamentos?${q.toString()}`;
 }
 
-/** "Pode gastar R$ Y/dia até dia Z" a partir de um período do fluxo de caixa. */
-export function AllowanceLine({ allowance, compact = false }: { allowance: AllowancePeriod; compact?: boolean }) {
-  const lastDay = prevDay(allowance.untilDate);
+/** "de 01/12 a 04/02" (ou "em 01/12" para um dia só); `untilDate` é exclusivo (dia do salário). */
+export function rangeText(fromDate: string, untilDate: string): string {
+  const last = prevDay(untilDate);
+  return last <= fromDate ? `em ${dm(fromDate)}` : `de ${dm(fromDate)} a ${dm(last)}`;
+}
+
+/**
+ * "Pode gastar R$ Y/dia de dd/mm a dd/mm" a partir de um período (ou faixa juntada) do fluxo de caixa.
+ * `compact` (Início): uma linha, "até dd/mm", sem a explicação.
+ */
+export function AllowanceLine({
+  allowance,
+  compact = false,
+}: {
+  allowance: Pick<AllowancePeriod, "fromDate" | "untilDate" | "perDayCents" | "explanation">;
+  compact?: boolean;
+}) {
+  const when = compact ? `até ${dm(prevDay(allowance.untilDate))}` : rangeText(allowance.fromDate, allowance.untilDate);
   return (
     <div className={`flex items-start gap-2 rounded-xl bg-card ${compact ? "px-3 py-2 text-sm" : "p-4"}`}>
       <CalendarIcon className="mt-0.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
       <div className="min-w-0">
         {allowance.perDayCents > 0 ? (
           <p className={compact ? "" : "leading-snug"}>
-            Pode gastar <strong className={`tabular-nums ${compact ? "" : "text-lg"}`}>{formatBRL(allowance.perDayCents)}/dia</strong> até
-            o dia {dayNum(lastDay)} <span className={muted}>(cartão + débito/Pix)</span>
+            Pode gastar <strong className={`tabular-nums ${compact ? "" : "text-lg"}`}>{formatBRL(allowance.perDayCents)}/dia</strong>{" "}
+            {when} <span className={muted}>(cartão + débito/Pix)</span>
           </p>
         ) : (
           <p className={compact ? "" : "leading-snug"}>
-            <strong>Segure gastos novos</strong> até o dia {dayNum(lastDay)}: os compromissos já usam o dinheiro acima da reserva.
+            <strong>Segure gastos novos</strong> {when}: os compromissos já usam o dinheiro acima da reserva.
           </p>
         )}
         {!compact && <p className={`mt-1 text-sm ${muted}`}>{allowance.explanation}</p>}
       </div>
     </div>
+  );
+}
+
+/**
+ * Lista "Quanto pode gastar": junta períodos seguidos com o mesmo valor por dia, mostra a explicação
+ * uma vez por faixa e no máximo `maxRows` linhas.
+ */
+export function AllowanceList({ allowances, maxRows = 3 }: { allowances: readonly AllowancePeriod[]; maxRows?: number }) {
+  const view = compactAllowances(allowances, maxRows);
+  if (view.ranges.length === 0) return null;
+  return (
+    <>
+      <ul className="flex flex-col gap-2">
+        {view.ranges.map((r) => (
+          <li key={r.fromDate}>
+            <AllowanceLine allowance={r} />
+          </li>
+        ))}
+      </ul>
+      {view.hiddenCount > 0 && view.lastUntilDate && (
+        <p className={`text-sm ${muted}`}>
+          E mais {view.hiddenCount} {view.hiddenCount === 1 ? "faixa" : "faixas"} até {dm(prevDay(view.lastUntilDate))}: o valor por dia é
+          recalculado a cada salário.
+        </p>
+      )}
+    </>
   );
 }
 

@@ -14,7 +14,7 @@ import { ConfirmDeleteButton } from "@/components/confirm-delete-button";
 import { CardIcon, CheckCircleIcon, InfoIcon, PlusIcon, RepeatIcon, StarIcon } from "@/components/icons";
 import { PageSkeleton } from "@/components/skeleton";
 import { deleteRecurringExpense } from "../planning-actions";
-import { centsToInput, formatMonthYear } from "../_lib/format";
+import { centsToInput, formatMonthYearTitle } from "../_lib/format";
 import { EditRecurring, RecurringForm } from "./recurring-form";
 import { EndRecurringForm } from "./end-recurring";
 import { PaidToggle } from "./paid-toggle";
@@ -204,7 +204,7 @@ async function RecurringList() {
       <section aria-labelledby="lista-fixas" className="card flex flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="lista-fixas" className="text-lg font-semibold">
-            <span className="capitalize">{formatMonthYear(month)}</span>
+            {formatMonthYearTitle(month)}
           </h2>
           <p className={`text-sm ${muted}`}>
             Total no mês <strong className="text-lg text-foreground tabular-nums">{formatBRL(total)}</strong>

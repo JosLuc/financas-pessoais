@@ -1,5 +1,5 @@
 /** Utilitários de data no fuso do app (APP_TIMEZONE). Datas do banco são "YYYY-MM-DD". */
-import { APP_TIMEZONE, todayInAppTimezone } from "@/lib/timezone";
+import { APP_TIMEZONE, todayInAppTimezone } from "../../../lib/timezone";
 
 export const TZ = APP_TIMEZONE;
 

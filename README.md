@@ -9,7 +9,7 @@
 > store installment plans ("carnês"), recurring bills and goals, and turns it into a prioritized action plan ("you can
 > still spend R$ X on card Y until it closes on day 18"). Security is defense-in-depth: RLS on every table with composite
 > foreign keys, a fail-closed e-mail allowlist, strict CSP/security headers, HttpOnly session cookies, **no `service_role`
-> key anywhere**, and DoS limits in the OFX parser. **505 automated tests** (Vitest, 22 files). The project was built with
+> key anywhere**, and DoS limits in the OFX parser. **516 automated tests** (Vitest, 24 files). The project was built with
 > a team of specialized AI agents (architect, backend, frontend, personal-finance specialist, code reviewer), with
 > architecture decisions recorded as ADRs.
 
@@ -146,8 +146,8 @@ Mais detalhes: [docs/arquitetura.md](docs/arquitetura.md) · [ADR 0001 — stack
 
 ```
 npx vitest run
- Test Files  22 passed (22)
-      Tests  505 passed (505)
+ Test Files  24 passed (24)
+      Tests  516 passed (516)
 ```
 
 Os testes cobrem o que mais dói errar em finanças: ciclo do cartão (fechamento em fim de mês, virada de ano, dia de

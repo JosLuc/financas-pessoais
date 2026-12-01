@@ -13,7 +13,7 @@ import { CheckCircleIcon, InfoIcon, LockIcon, PlusIcon, ReceiptIcon } from "@/co
 import { PageSkeleton } from "@/components/skeleton";
 import { deleteLoan, endLoan, markInstallmentPaid, unmarkInstallmentPaid } from "../loans-actions";
 import { getMonthPlan } from "../_lib/plan";
-import { centsToInput, formatDateBR, formatMonthYear } from "../_lib/format";
+import { centsToInput, formatDateBR, formatMonthYearTitle } from "../_lib/format";
 import { EditLoan, LoanForm, type LoanFormValues, type PayAccountOption } from "./loan-forms";
 
 export const metadata: Metadata = { title: "Empréstimos e carnês · Finanças" };
@@ -274,7 +274,7 @@ function LoanCard({ loan: l, accounts, payAccountName }: { loan: LoanView; accou
         </div>
         <div>
           <dt className={muted}>Quitação</dt>
-          <dd className="font-semibold">{l.payoff_date ? <span className="capitalize">{formatMonthYear(l.payoff_date)}</span> : "Quitado"}</dd>
+          <dd className="font-semibold">{l.payoff_date ? formatMonthYearTitle(l.payoff_date) : "Quitado"}</dd>
         </div>
       </dl>
 

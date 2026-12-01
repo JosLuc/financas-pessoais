@@ -15,6 +15,7 @@ import { DataHealthBanner } from "@/components/data-health-banner";
 import { PaydayAllowance } from "@/components/payday-allowance";
 import { AllowanceLine, ClosingReviewCard, LowestBalanceAlert, dayNum, dm, linkCls as cfLinkCls } from "@/components/cashflow-ui";
 import type { MonthPlanData } from "@/lib/plan-data";
+import { compactAllowances } from "@/lib/allowance-view";
 import { currentMonth, monthKey, monthLabel, monthRange, parseMonthParam, shiftMonth } from "./_lib/month";
 import { getMonthPlan } from "./_lib/plan";
 import { nowMs, timeAgo } from "./_lib/format";
@@ -316,7 +317,7 @@ async function PlanSummary() {
       </div>
       {data.cashflow && planBalanceCents != null ? (
         <>
-          <AllowanceLine allowance={data.cashflow.allowance} compact />
+          <AllowanceLine allowance={compactAllowances(data.cashflow.allowances, 1).ranges[0] ?? data.cashflow.allowance} compact />
           <LowestBalanceAlert cashflow={data.cashflow} />
         </>
       ) : (

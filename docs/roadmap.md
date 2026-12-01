@@ -28,7 +28,7 @@ Pronto:
 - **Empréstimos e carnês** fora da fatura: vínculo automático do pagamento, saldo devedor estimado, antecipação.
 - Orçamento mensal por categoria, metas com aporte sugerido, plano de ação priorizado.
 - Exportação completa dos dados (JSON), CSP e cabeçalhos de segurança, cadastro pelo app desativado.
-- **22 arquivos de teste / 505 testes** (Vitest) cobrindo domínio, parsers, deduplicação e segurança.
+- **24 arquivos de teste / 516 testes** (Vitest) cobrindo domínio, parsers, deduplicação e segurança.
 
 Lacunas transversais: CI, backup agendado, observabilidade, testes E2E e notificações.
 

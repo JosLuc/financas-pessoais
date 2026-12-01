@@ -15,12 +15,12 @@ import { DataHealthBanner } from "@/components/data-health-banner";
 import { PaydayAllowance } from "@/components/payday-allowance";
 import { ConfirmDeleteButton } from "@/components/confirm-delete-button";
 import { AlertIcon, BankIcon, CalendarIcon, CardIcon, InfoIcon, PiggyIcon, PlusIcon, RepeatIcon, TargetIcon, WalletIcon } from "@/components/icons";
-import { AllowanceLine, LowestBalanceAlert, dm as dmShort } from "@/components/cashflow-ui";
+import { AllowanceList, LowestBalanceAlert, dm as dmShort } from "@/components/cashflow-ui";
 import { DEBT_COMMITMENT_ALERT_SHARE, type CashflowAction, type CashflowEvent, type CashflowPlan } from "@/lib/cashflow";
 import { PageSkeleton } from "@/components/skeleton";
 import { deleteGoal } from "../planning-actions";
 import { getMonthPlan } from "../_lib/plan";
-import { centsToInput, formatDateBR, formatMonthYear, pct, timeAgo } from "../_lib/format";
+import { centsToInput, formatDateBR, formatMonthYear, formatMonthYearTitle, pct, timeAgo } from "../_lib/format";
 import { AddGoalForm, AddToGoalForm } from "./goal-forms";
 import { ApplySuggestedForm, CategoryLimitForm } from "./budget-forms";
 
@@ -60,7 +60,7 @@ async function PlanContent() {
       <header>
         <h1 className="text-2xl font-semibold">Plano</h1>
         <p className={`text-sm ${muted}`}>
-          Seu plano para <span className="capitalize">{formatMonthYear(plan.month)}</span>: quanto dá para gastar, como chegar às metas e onde
+          Seu plano para {formatMonthYearTitle(plan.month)}: quanto dá para gastar, como chegar às metas e onde
           cortar.
         </p>
       </header>
@@ -149,13 +149,7 @@ function CashflowSection({ data }: { data: MonthPlanData }) {
           {cf.allowances.length > 0 && (
             <div className="flex flex-col gap-2">
               <h3 className="text-sm font-semibold tracking-wide uppercase">Quanto pode gastar</h3>
-              <ul className="flex flex-col gap-2">
-                {cf.allowances.map((al) => (
-                  <li key={al.fromDate}>
-                    <AllowanceLine allowance={al} />
-                  </li>
-                ))}
-              </ul>
+              <AllowanceList allowances={cf.allowances} />
             </div>
           )}
         </>
