@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f5;
+  --foreground: #171717;
+  --card: #ffffff;
+  --border: #e5e5e2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0c0d;
+    --foreground: #ededed;
+    --card: #161618;
+    --border: #2a2a2d;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-card p-4;
+  }
+  .input {
+    @apply w-full rounded-xl border border-border bg-card px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-emerald-500;
+  }
+  .btn-primary {
+    @apply min-h-11 rounded-xl bg-emerald-600 px-4 py-2.5 font-medium text-white hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply min-h-11 rounded-xl border border-border bg-card px-4 py-2.5 font-medium hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:opacity-60 dark:hover:bg-white/5;
+  }
+}
