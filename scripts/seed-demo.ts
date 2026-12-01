@@ -159,7 +159,7 @@ async function main() {
         planned_pay_day: 20,
         cycle_locked: true,
       },
-    ]),
+    ], { defaultToNull: false }),
   );
 
   /* ---------- renda ---------- */
@@ -168,7 +168,7 @@ async function main() {
     db.from("income_sources").insert([
       { name: "Salário", amount_cents: 380_000, pay_day: 5, kind: "salario" },
       { name: "Freela de design", amount_cents: 60_000, pay_day: 20, kind: "extra" },
-    ]),
+    ], { defaultToNull: false }),
   );
 
   /* ---------- contas fixas ---------- */
@@ -180,7 +180,7 @@ async function main() {
       { name: "Energia", amount_cents: 17_800, category: "Moradia", due_day: 12, match_hint: "enel", auto_create: false, start_month: start },
       { name: "Internet", amount_cents: 9_990, category: "Moradia", due_day: 15, match_hint: "fibranet", auto_create: false, start_month: start },
       { name: "Academia", amount_cents: 11_990, category: "Assinaturas", due_day: 7, match_hint: "smart fit", on_card: true, auto_create: false, start_month: start },
-    ]),
+    ], { defaultToNull: false }),
   );
 
   /* ---------- lançamentos (3 meses) ---------- */
@@ -207,7 +207,7 @@ async function main() {
       }
     }
   }
-  for (let i = 0; i < txs.length; i += 200) await must("lançamentos", db.from("transactions").insert(txs.slice(i, i + 200)));
+  for (let i = 0; i < txs.length; i += 200) await must("lançamentos", db.from("transactions").insert(txs.slice(i, i + 200), { defaultToNull: false }));
 
   /* ---------- empréstimo e carnê ---------- */
   await must(
@@ -241,7 +241,7 @@ async function main() {
         match_hint: "LOJAS AURORA",
         user_locked: true,
       },
-    ]),
+    ], { defaultToNull: false }),
   );
 
   /* ---------- metas e orçamento ---------- */
@@ -250,7 +250,7 @@ async function main() {
     db.from("goals").insert([
       { name: "Reserva de emergência", target_cents: 1_500_000, saved_cents: 420_000, target_date: addMonthsDate(18, 1) },
       { name: "Viagem de férias", target_cents: 600_000, saved_cents: 150_000, target_date: addMonthsDate(8, 1) },
-    ]),
+    ], { defaultToNull: false }),
   );
   await must(
     "orçamento",

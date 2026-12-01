@@ -258,7 +258,31 @@ Sem `--reset`, o script se recusa a rodar se a conta já tiver lançamentos.
 
 ## Screenshots
 
-Screenshots em breve (serão capturadas com os dados de demonstração do `scripts/seed-demo.ts`).
+Capturadas com os dados **fictícios** do `scripts/seed-demo.ts` (nenhum dado real).
+
+| Início (desktop) | Início (celular) |
+|---|---|
+| ![Início com saldo de hoje, próximo fechamento e plano do mês](docs/screenshots/inicio-desktop.png) | ![Início no celular](docs/screenshots/inicio-mobile.png) |
+
+| Cartões e faturas (celular) | Plano: fluxo de caixa |
+|---|---|
+| ![Ciclo do cartão, fatura projetada e máximo sugerido até o fechamento](docs/screenshots/cartoes-mobile.png) | ![Plano com quanto pode gastar por período](docs/screenshots/plano-desktop.png) |
+
+| Empréstimos e carnês | Lançamentos |
+|---|---|
+| ![Cronograma de parcelas e saldo devedor](docs/screenshots/emprestimos-desktop.png) | ![Lançamentos do mês por dia, com origem e categoria](docs/screenshots/lancamentos-desktop.png) |
+
+| Contas fixas | Bancos e saldo |
+|---|---|
+| ![Contas fixas com status do mês](docs/screenshots/contas-fixas-desktop.png) | ![Contas, cartões, base do plano e Open Finance opcional](docs/screenshots/bancos-desktop.png) |
+
+<details><summary>Mais telas</summary>
+
+![Login](docs/screenshots/login.png)
+![Plano no celular](docs/screenshots/plano-mobile.png)
+![Cartões no desktop](docs/screenshots/cartoes-desktop.png)
+
+</details>
 
 ## Roadmap e documentação
 
